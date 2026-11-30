@@ -623,6 +623,7 @@ Every topic file includes:
 ## Linked List
 |  |
 | ------- |
+| [0002-add-two-numbers](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0002-add-two-numbers) |
 | [0114-flatten-binary-tree-to-linked-list](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0114-flatten-binary-tree-to-linked-list) |
 | [0141-linked-list-cycle](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0141-linked-list-cycle) |
 | [0142-linked-list-cycle-ii](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0142-linked-list-cycle-ii) |
@@ -677,6 +678,7 @@ Every topic file includes:
 ## Math
 |  |
 | ------- |
+| [0002-add-two-numbers](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0002-add-two-numbers) |
 | [0007-reverse-integer](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0007-reverse-integer) |
 | [0009-palindrome-number](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0009-palindrome-number) |
 | [0029-divide-two-integers](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0029-divide-two-integers) |
@@ -696,6 +698,7 @@ Every topic file includes:
 ## Recursion
 |  |
 | ------- |
+| [0002-add-two-numbers](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0002-add-two-numbers) |
 | [0050-powx-n](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0050-powx-n) |
 | [0206-reverse-linked-list](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0206-reverse-linked-list) |
 | [0231-power-of-two](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0231-power-of-two) |
