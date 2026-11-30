@@ -1,6 +1,6 @@
 /**
  * Definition for singly-linked list.
- * public class ListNode {
+ * phttps://assets.leetcode.com/uploads/2021/02/19/rev1ex1.jpg$0ublic class ListNode {
  *     int val;
  *     ListNode next;
  *     ListNode() {}
@@ -9,16 +9,15 @@
  * }
  */
 class Solution {
-    ListNode rev(ListNode t, ListNode p) {
-        if(t == null) return p;
-        ListNode f = t.next;
-        t.next = p;
-        p = t;
-        t = f;
-        return rev(t, p);
-    }
-
     public ListNode reverseList(ListNode head) {
-        return rev(head, null);
+        ListNode temp = head;
+        ListNode prev = null;
+        while(temp != null) {
+            ListNode f = temp.next;
+            temp.next = prev;
+            prev = temp;
+            temp = f;
+        }
+        return prev;
     }
 }
