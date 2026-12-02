@@ -9,19 +9,31 @@
  * }
  */
 class Solution {
-    public boolean isPalindrome(ListNode head) {
-        Stack<Integer> st = new Stack<>();
+    public ListNode rev(ListNode head) {
         ListNode temp = head;
+        ListNode prev = null;
         while(temp != null) {
-            st.push(temp.val);
-            temp = temp.next;
+            ListNode f = temp.next;
+            temp.next = prev;
+            prev = temp;
+            temp = f;
         }
-        temp = head;
-        while(temp != null) {
-            int v = st.peek();
-            st.pop();
-            if(temp.val != v) return false;
-            temp = temp.next;
+        return prev;
+    }
+    public boolean isPalindrome(ListNode head) {
+        ListNode f = head;
+        ListNode s = head;
+        while(f != null && f.next != null) {
+            s = s.next;
+            f = f.next.next;
+        }
+        ListNode nh = rev(s);
+        ListNode t1 = nh;
+        ListNode t2 = head;
+        while(t1 != null && t2 != null) {
+            if(t1.val != t2.val) return false;
+            t1 = t1.next;
+            t2 = t2.next;
         }
         return true;
     }
