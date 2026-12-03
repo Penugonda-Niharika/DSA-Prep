@@ -1,18 +1,16 @@
 class Solution {
     public List<List<Integer>> generate(int numRows) {
         List<List<Integer>> ans = new ArrayList<>();
-        List<Integer> re = new ArrayList<>();
-        re.add(1);
-        ans.add(re);
-        for(int i=1; i<numRows; i++) {
-            long a = 1;
-            List<Integer> res = new ArrayList<>();
-            for(int j=0; j<=i; j++) {
-                res.add((int)a);
-                a *= (i-j);
-                a /= (j+1);
+        for(int i=0; i<numRows; i++) {
+            List<Integer> a = new ArrayList<>();
+            a.add(1);
+            int r = 1;
+            for(int j=0; j<i; j++) {
+                r *= (i-j);
+                r /= (j+1);
+                a.add(r);
             }
-            ans.add(res);
+            ans.add(a);
         }
         return ans;
     }
