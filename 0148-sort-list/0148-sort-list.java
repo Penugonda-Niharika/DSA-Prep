@@ -9,58 +9,43 @@
  * }
  */
 class Solution {
-    public ListNode merge(ListNode l1, ListNode l2) {
-        ListNode dn = new ListNode(-1, null);
-        ListNode temp = dn;
-        while(l1 != null && l2 != null) {
-            if(l1.val <= l2.val) {
-                temp.next = l1;
-                l1 = l1.next;
-            } else {
-                temp.next = l2;
-                l2 = l2.next;
-            }
-            temp = temp.next;
-        }
-
-        if (l1 != null) {
-            temp.next = l1;
-        } else {
-            temp.next = l2;
-        }
-        return dn.next;
-    }
-
-    public ListNode findMiddle(ListNode head) {
-        // If list empty or single ListNode
-        if (head == null || head.next == null) {
-            return head;
-        }
-
-        // Slow and fast pointers
+    public ListNode sortList(ListNode head) {
+        if(head == null || head.next == null) return head;
+        ListNode prev = null;
         ListNode slow = head;
-        ListNode fast = head.next;
-
-        // Move fast twice as fast as slow
-        while (fast != null && fast.next != null) {
+        ListNode fast = head;
+        while(fast != null && fast.next != null) {
+            prev = slow;
             slow = slow.next;
             fast = fast.next.next;
         }
-
-        // Return middle ListNode
-        return slow;
-    }
-
-    public ListNode sortList(ListNode head) {
-        if(head == null || head.next == null) 
-            return head;
-
-        ListNode mid = findMiddle(head);
-        ListNode right = mid.next;
-        mid.next = null;
-        ListNode left = head;
-        left = sortList(left);
-        right = sortList(right);
+        prev.next = null;
+        ListNode left = sortList(head);
+        ListNode right = sortList(slow);
         return merge(left, right);
+    }
+    ListNode merge(ListNode left, ListNode right) {
+        ListNode dummy = new ListNode(-1);
+        ListNode curr = dummy;
+        while(left != null && right != null) {
+            if (left.val <= right.val) {
+                curr.next = left;
+                left = left.next;
+            } else {
+                curr.next = right;
+                right = right.next;
+            }
+
+            curr = curr.next;
+        }
+        if (left != null) {
+            curr.next = left;
+        }
+
+        if (right != null) {
+            curr.next = right;
+        }
+
+        return dummy.next;
     }
 }
