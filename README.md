@@ -625,6 +625,7 @@ Every topic file includes:
 |  |
 | ------- |
 | [0002-add-two-numbers](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0002-add-two-numbers) |
+| [0021-merge-two-sorted-lists](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0021-merge-two-sorted-lists) |
 | [0025-reverse-nodes-in-k-group](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0025-reverse-nodes-in-k-group) |
 | [0061-rotate-list](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0061-rotate-list) |
 | [0114-flatten-binary-tree-to-linked-list](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0114-flatten-binary-tree-to-linked-list) |
@@ -708,6 +709,7 @@ Every topic file includes:
 |  |
 | ------- |
 | [0002-add-two-numbers](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0002-add-two-numbers) |
+| [0021-merge-two-sorted-lists](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0021-merge-two-sorted-lists) |
 | [0025-reverse-nodes-in-k-group](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0025-reverse-nodes-in-k-group) |
 | [0050-powx-n](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0050-powx-n) |
 | [0206-reverse-linked-list](https://github.com/Penugonda-Niharika/DSA-Prep/tree/master/0206-reverse-linked-list) |
