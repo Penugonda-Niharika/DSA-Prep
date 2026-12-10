@@ -15,21 +15,23 @@
  */
 class Solution {
     int ans = -1;
-    int mc = -1;
-    int ht(TreeNode root) {
+     int ht(TreeNode root) {
         if(root == null) return 0;
-        int lh = ht(root.left);
-        int rh = ht(root.right);
-        int cnt = lh+rh;
-        if(mc<cnt) {
-            mc = cnt;
-            ans = cnt;
-        }
-        return 1+Math.max(lh, rh);
+        int left = ht(root.left);
+        int right = ht(root.right);
+        return 1+Math.max(left, right);
+    }
+    void max(TreeNode root) {
+        if(root == null) return;
+        int l = ht(root.left);
+        int r = ht(root.right);
+        ans = Math.max(ans, l+r);
+        max(root.left);
+        max(root.right);
     }
     public int diameterOfBinaryTree(TreeNode root) {
-        if(root == null) return 0;
-        ht(root);
+       
+        max(root);
         return ans;
     }
 }
