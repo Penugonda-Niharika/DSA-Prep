@@ -19,19 +19,12 @@ class Solution {
         if(root == null) return 0;
         int left = ht(root.left);
         int right = ht(root.right);
+        ans = Math.max(ans, left+right);
         return 1+Math.max(left, right);
-    }
-    void max(TreeNode root) {
-        if(root == null) return;
-        int l = ht(root.left);
-        int r = ht(root.right);
-        ans = Math.max(ans, l+r);
-        max(root.left);
-        max(root.right);
     }
     public int diameterOfBinaryTree(TreeNode root) {
        
-        max(root);
+        ht(root);
         return ans;
     }
 }
