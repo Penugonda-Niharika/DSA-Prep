@@ -1,45 +1,35 @@
 class Solution {
-    public void setZeroes(int[][] mt) {
-        int n = mt.length;
-        int m = mt[0].length;
-        boolean fr = false;
-        boolean fc = false;
-        for(int i=0; i<n; i++) {
-            if(mt[i][0] == 0) fc = true;
-        }
+    public void setZeroes(int[][] matrix) {
+        int n = matrix.length;
+        int m = matrix[0].length;
+        int fr = 0, fc = 0;
         for(int i=0; i<m; i++) {
-            if(mt[0][i] == 0) fr = true;
+            if(matrix[0][i] == 0) fr = 1;
+        }
+        for(int i=0; i<n; i++) {
+            if(matrix[i][0] == 0) fc = 1;
         }
         for(int i=1; i<n; i++) {
             for(int j=1; j<m; j++) {
-                if(mt[i][j] == 0) {
-                    mt[i][0] = 0;
-                    mt[0][j] = 0;
+                if(matrix[i][j] == 0) {
+                    matrix[0][j] = 0;
+                    matrix[i][0] = 0;
                 }
             }
         }
         for(int i=1; i<n; i++) {
-            if(mt[i][0] == 0) {
-                for(int j=1; j<m; j++) {
-                    mt[i][j] = 0;
-                }
+            for(int j=1; j<m; j++) {
+                if(matrix[0][j] == 0 || matrix[i][0] == 0) matrix[i][j] = 0;
             }
         }
-        for(int j=1; j<m; j++) {
-            if(mt[0][j] == 0) {
-                for(int i=1; i<n; i++) {
-                    mt[i][j] = 0;
-                }
-            }
-        }
-        if(fr) {
+        if(fr == 1) {
             for(int i=0; i<m; i++) {
-                mt[0][i] = 0;
+                matrix[0][i] = 0;
             }
         }
-        if(fc) {
+        if(fc == 1) {
             for(int i=0; i<n; i++) {
-                mt[i][0] = 0;
+                matrix[i][0] = 0;
             }
         }
     }
