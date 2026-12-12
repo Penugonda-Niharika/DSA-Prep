@@ -19,23 +19,19 @@ class Solution {
         if(root == null) return ans;
         Queue<TreeNode> q = new LinkedList<>();
         q.add(root);
-        boolean ltor = true;
+        boolean f = true;
         while(!q.isEmpty()) {
-            int m = q.size();
-            List<Integer> lvl = new ArrayList<>();
-            for(int i=0; i<m; i++) {
-                TreeNode n = q.poll();
-                if(ltor) {
-                    lvl.add(n.val);
-                } else {
-                    lvl.add(0, n.val);
-                }
-
-                if(n.left != null) q.add(n.left);
-                if(n.right != null) q.add(n.right);
+            int size = q.size();
+            List<Integer> a = new ArrayList<>(Collections.nCopies(size, 0));
+            for(int i=0; i<size; i++) {
+                TreeNode node = q.poll();
+                int idx = f ? i : size-1-i;
+                a.set(idx, node.val);
+                if(node.left != null) q.add(node.left);
+                if(node.right != null) q.add(node.right);
             }
-            ans.add(lvl);
-            ltor = !ltor;
+            f = !f;
+            ans.add(a);
         }
         return ans;
     }
