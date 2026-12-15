@@ -1,13 +1,17 @@
 class Solution {
     public int removeDuplicates(int[] arr) {
-        int c = 1;
+        int n = arr.length;
         int i=0;
-        for(int j=1; j<arr.length; j++) {
-            if(arr[i] != arr[j]) {
-                c++;
-                arr[++i] = arr[j];
+        int k=1;
+        for(int j=1; j<n; j++) {
+            if(arr[j] != arr[i]) {
+                i++;
+                int t = arr[i];
+                arr[i] = arr[j];
+                arr[j] = t;
+                k++;
             }
         }
-        return c;
+        return k;
     }
 }
