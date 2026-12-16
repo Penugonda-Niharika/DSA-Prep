@@ -1,19 +1,19 @@
 class Solution {
-    public void sortColors(int[] nums) {
-        int n = nums.length;
-        int l = 0, m = 0, h = n-1;
-        while(m <= h) {
-            if(nums[m] == 0) {
-                int t = nums[m];
-                nums[m] = nums[l];
-                nums[l] = t;
+    public void sortColors(int[] arr) {
+        int n = arr.length;
+        int l=0, m=0, h=n-1;
+        while(m<=h) {
+            if(arr[m] == 0) {
+                int t = arr[l];
+                arr[l] = arr[m];
+                arr[m] = t;
                 l++;
                 m++;
-            } else if(nums[m] == 1) m++;
+            } else if(arr[m] == 1) m++;
             else {
-                int t = nums[m];
-                nums[m] = nums[h];
-                nums[h] = t;
+                int t = arr[h];
+                arr[h]= arr[m];
+                arr[m] = t;
                 h--;
             }
         }
